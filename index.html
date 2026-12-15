@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Faizan Vahora – Full Stack .NET Developer</title>
+<meta name="claude:search" content="Personal portfolio website of Faizan Vahora, a full stack .NET developer in Anand, Gujarat. Shows his ERP, inventory, e-commerce and operations software projects, work history, skills and contact details. The hero is an interactive API panel that returns his profile as JSON. Clean blue-green design with light and dark modes.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Source+Sans+3:wght@400;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F2F6F6;--surface:#FFFFFF;--ink:#15262D;--muted:#516670;--line:#D3DEE0;
+  --accent:#0A6B87;--accent-ink:#FFFFFF;--code-bg:#0F2A33;--code-ink:#D5E8EC;--k:#7DD3E8;--s:#A8E0A0;--n:#F3C98B;
+  --head:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;--body:"Source Sans 3","Segoe UI",system-ui,sans-serif;--mono:"JetBrains Mono",ui-monospace,Consolas,monospace;
+  color-scheme:light;
+  box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0C171C;--surface:#13242B;--ink:#E4EEF0;--muted:#9BB1B8;--line:#26404A;--accent:#5CC3DD;--accent-ink:#06222B;--code-bg:#08141A;color-scheme:dark;}}
+:root[data-theme="dark"]{--bg:#0C171C;--surface:#13242B;--ink:#E4EEF0;--muted:#9BB1B8;--line:#26404A;--accent:#5CC3DD;--accent-ink:#06222B;--code-bg:#08141A;color-scheme:dark;}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1.0625rem/1.6 var(--body)}
+a{color:var(--accent)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:4px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 1.25rem}
+header.top{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:1.25rem 0;flex-wrap:wrap}
+.brand{font:700 1.15rem var(--head);color:var(--ink);text-decoration:none}
+nav a{margin-left:1.25rem;color:var(--muted);text-decoration:none;font-weight:600}
+nav a:hover{color:var(--accent)}
+.hero{display:grid;grid-template-columns:1.05fr 1fr;gap:2.5rem;align-items:center;padding:3rem 0 4rem}
+h1{font:700 clamp(2.2rem,5.2vw,3.7rem)/1.05 var(--head);letter-spacing:-.02em;margin:0 0 1.1rem}
+.lead{color:var(--muted);max-width:34rem;margin:0 0 1.6rem;font-size:1.15rem}
+.btns{display:flex;gap:.75rem;flex-wrap:wrap}
+.btn{display:inline-block;padding:.7rem 1.15rem;border-radius:6px;font-weight:600;text-decoration:none;border:1.5px solid var(--accent)}
+.btn.p{background:var(--accent);color:var(--accent-ink)}
+.btn.s{color:var(--accent)}
+.api{background:var(--code-bg);color:var(--code-ink);border-radius:10px;overflow:hidden;font:400 .86rem/1.55 var(--mono);border:1px solid var(--line)}
+.api .bar{display:flex;gap:.4rem;padding:.6rem .7rem;border-bottom:1px solid #1d3a45;flex-wrap:wrap}
+.api button{font:500 .8rem var(--mono);background:transparent;color:#9fc3cc;border:1px solid #29505c;border-radius:5px;padding:.3rem .6rem;cursor:pointer}
+.api button[aria-selected="true"]{background:#7DD3E8;color:#06222B;border-color:#7DD3E8}
+.api .req{padding:.7rem 1rem 0;color:#9fc3cc}
+.api .req b{color:#A8E0A0;font-weight:500}
+.api pre{margin:0;padding:.4rem 1rem 1.1rem;white-space:pre-wrap;word-break:break-word;min-height:17rem}
+.k{color:var(--k)}.s{color:var(--s)}.n{color:var(--n)}
+section{padding:3.2rem 0;border-top:1px solid var(--line)}
+h2{font:700 clamp(1.6rem,3.2vw,2.1rem)/1.15 var(--head);margin:0 0 1.6rem;letter-spacing:-.01em}
+.about{display:grid;grid-template-columns:1fr 1fr;gap:2.5rem}
+.about p{margin:0 0 1rem;max-width:36rem}
+.facts{margin:0;display:grid;grid-template-columns:auto 1fr;gap:.55rem 1.25rem;align-content:start}
+.facts dt{color:var(--muted)}.facts dd{margin:0;font-weight:600}
+.role{position:relative;padding-left:1.6rem;margin-bottom:2.2rem;border-left:2px solid var(--line)}
+.role::before{content:"";position:absolute;left:-7px;top:.55rem;width:12px;height:12px;border-radius:50%;background:var(--accent)}
+.role h3{font:700 1.25rem var(--head);margin:0}
+.role .meta{color:var(--muted);margin:.15rem 0 .7rem}
+.role ul{margin:0;padding-left:1.1rem;max-width:46rem}.role li{margin-bottom:.4rem}
+.proj{display:grid;grid-template-columns:1fr 1.4fr;gap:.5rem 2rem;padding:1.1rem 0;border-bottom:1px solid var(--line)}
+.proj:first-of-type{padding-top:0}
+.proj h3{font:700 1.15rem var(--head);margin:0}
+.proj .stack{color:var(--muted);font:400 .85rem var(--mono);margin-top:.35rem}
+.proj p{margin:0}
+.skills{display:grid;grid-template-columns:repeat(2,1fr);gap:1.4rem 2.5rem;margin:0}
+.skills dt{font:700 1.02rem var(--head);margin-bottom:.2rem}.skills dd{margin:0;color:var(--muted)}
+.edu{display:flex;justify-content:space-between;gap:1rem;padding:.6rem 0;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.edu span{color:var(--muted)}
+.contact p{max-width:34rem;margin:0 0 1.4rem;color:var(--muted)}
+footer{padding:2rem 0;border-top:1px solid var(--line);color:var(--muted);font-size:.95rem}
+@media (max-width:820px){.hero,.about,.proj,.skills{grid-template-columns:1fr}nav a{margin:0 1rem 0 0}.hero{padding-top:1.5rem}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <a class="brand" href="#top">Faizan Vahora</a>
+  <nav aria-label="Main"><a href="#about">About</a><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#contact">Contact</a></nav>
+</header>
+
+<main id="top">
+<div class="hero">
+  <div>
+    <h1>I build the business systems companies run on.</h1>
+    <p class="lead">Full stack .NET developer with 3.5 years of experience in ERP, inventory, e-commerce, CRM and operations software, from the SQL Server schema to the API to the deployed server.</p>
+    <div class="btns"><a class="btn p" href="#contact">Get in touch</a><a class="btn s" href="#projects">See my work</a></div>
+  </div>
+  <div class="api" role="region" aria-label="Interactive API panel">
+    <div class="bar" role="tablist" aria-label="Endpoints" id="tabs"></div>
+    <div class="req" id="req"></div>
+    <pre id="out" aria-live="polite"></pre>
+  </div>
+</div>
+
+<section id="about">
+  <h2>About</h2>
+  <div class="about">
+    <div>
+      <p>I design SQL Server databases and build ASP.NET Core Web APIs and web services that run business workflows: stock, orders, approvals, quotations, repairs and dispatch.</p>
+      <p>I take features from technical design through testing, UAT and deployment, and I run the Linux servers they live on. I work closely with stakeholders to turn business requirements into maintainable software.</p>
+    </div>
+    <dl class="facts">
+      <dt>Location</dt><dd>Anand, Gujarat, India</dd>
+      <dt>Role</dt><dd>Software Consultant / .NET Developer</dd>
+      <dt>Main stack</dt><dd>C#, ASP.NET Core, EF Core, SQL Server</dd>
+      <dt>Also uses</dt><dd>React, Kendo UI, SignalR, Nginx</dd>
+      <dt>Education</dt><dd>M.Sc. Information Technology</dd>
+    </dl>
+  </div>
+</section>
+
+<section id="experience">
+  <h2>Experience</h2>
+  <article class="role">
+    <h3>Software Consultant / .NET Developer</h3>
+    <p class="meta">Ashtam Technologies, Anand, Gujarat. Sep 2024 – Present</p>
+    <ul>
+      <li>Design SQL Server schemas and build ASP.NET Core Web APIs and web services with C# and Entity Framework Core.</li>
+      <li>Build enterprise modules for customers, inventory, quotations, products, vendors, tasks and approval workflows.</li>
+      <li>Apply service-layer and repository patterns, dependency injection and role-based access control.</li>
+      <li>Set up and manage Linux VPS, UAT and production environments with Nginx, systemd and SSL.</li>
+      <li>Run CI/CD pipelines, write xUnit/NUnit tests and take part in code reviews.</li>
+    </ul>
+  </article>
+  <article class="role">
+    <h3>ASP.NET Core Developer</h3>
+    <p class="meta">ExtendrumInfo, Anand, Gujarat. Dec 2022 – Aug 2024</p>
+    <ul>
+      <li>Led the migration of 1 TB+ of legacy SQL Server data into Dynamics 365 Business Central using C# and AL APIs, including data cleansing and enrichment.</li>
+      <li>Converted a legacy Microsoft Access application to ASP.NET Core, improving maintainability, scalability and performance.</li>
+      <li>Added real-time updates with SignalR and responsive interfaces with Kendo UI.</li>
+      <li>Integrated third-party subscription and payment APIs for recurring billing, and configured Microsoft Dynamics CRM.</li>
+    </ul>
+  </article>
+</section>
+
+<section id="projects">
+  <h2>Projects</h2>
+  <div class="proj"><div><h3>Repair, Service &amp; Operations Management</h3><div class="stack">ASP.NET Core MVC, EF Core, Kendo UI, Identity</div></div>
+    <p>Repair and RMA workflows, part pricing, shipment preparation with FedEx zones, quote history, audit logging, permissions and PDF generation.</p></div>
+  <div class="proj"><div><h3>Manufacturing &amp; Sales ERP</h3><div class="stack">ASP.NET Core Web API, EF Core, SQL Server</div></div>
+    <p>Shop-floor, sales and inventory workflows with traceability from raw material to dispatch: stock transactions, BOM, material issue slips and approvals.</p></div>
+  <div class="proj"><div><h3>E-Commerce &amp; Integrated Inventory</h3><div class="stack">ASP.NET Core Web API, MVC, EF Core</div></div>
+    <p>Product catalog, cart and checkout, orders, payments and customer dues, with live inventory tracking and order-based stock availability.</p></div>
+  <div class="proj"><div><h3>Procurement &amp; Manufacturing Digitization</h3><div class="stack">ASP.NET Core Web API, EF Core, SQL Server</div></div>
+    <p>API workflows for inquiry and sourcing, supplier management, procurement, BOM, drawings and quality control.</p></div>
+  <div class="proj"><div><h3>Employee, Task &amp; Productivity Management</h3><div class="stack">ASP.NET Core Web API, JavaScript</div></div>
+    <p>Task assignment with approval and bulk-approval workflows, plus productivity dashboards with charts and data grids.</p></div>
+</section>
+
+<section id="skills">
+  <h2>Skills</h2>
+  <dl class="skills">
+    <div><dt>Backend</dt><dd>C#, ASP.NET Core MVC and Web API, web services, REST, JSON, Entity Framework Core, LINQ, dependency injection, SignalR</dd></div>
+    <div><dt>Database</dt><dd>SQL Server, T-SQL, stored procedures, EF migrations, data migration, query optimization, MySQL, NoSQL</dd></div>
+    <div><dt>Frontend</dt><dd>JavaScript, React, jQuery, Razor Views, Bootstrap, Kendo UI, Syncfusion EJ2, Chart.js</dd></div>
+    <div><dt>Security</dt><dd>ASP.NET Core Identity, JWT, role-based access control, audit logging</dd></div>
+    <div><dt>Integrations</dt><dd>Payment and subscription APIs, Microsoft Dynamics CRM, Dynamics 365 Business Central</dd></div>
+    <div><dt>DevOps and quality</dt><dd>Git, CI/CD, Linux VPS, Nginx, systemd, SSL, unit testing, code reviews</dd></div>
+  </dl>
+</section>
+
+<section id="education">
+  <h2>Education</h2>
+  <div class="edu"><div>M.Sc. Information Technology, Sardar Patel University <span>GPA 8.04</span></div><span>2021 – 2023</span></div>
+  <div class="edu"><div>B.C.A., Sardar Patel University <span>GPA 7.67</span></div><span>2018 – 2021</span></div>
+</section>
+
+<section id="contact" class="contact">
+  <h2>Let’s talk</h2>
+  <p>Looking for a .NET developer who can own a feature from database to deployment? Send me a message.</p>
+  <div class="btns"><a class="btn p" href="mailto:faizanvhora03149@gmail.com">faizanvhora03149@gmail.com</a><a class="btn s" href="tel:+916355114827">+91 6355114827</a></div>
+</section>
+</main>
+<footer>© Faizan Vahora. Anand, Gujarat, India.</footer>
+</div>
+
+<script>
+var E={
+"/profile":{"name":"Faizan Vahora","role":"Full Stack .NET Developer","experienceYears":3.5,"location":"Anand, Gujarat, India"},
+"/skills":{"backend":["C#","ASP.NET Core","Web API","EF Core"],"database":["SQL Server","MySQL","NoSQL"],"frontend":["React","JavaScript","Razor"],"devops":["CI/CD","Linux VPS","Nginx"]},
+"/projects":[{"name":"Manufacturing & Sales ERP","type":"Web API"},{"name":"E-Commerce & Inventory","type":"Web API + MVC"},{"name":"Repair & Operations","type":"MVC"}],
+"/contact":{"email":"faizanvhora03149@gmail.com","phone":"+91 6355114827"}
+};
+function hl(v,ind){
+  ind=ind||"";var p=ind+"  ";
+  if(Array.isArray(v)){
+    if(v.every(function(x){return typeof x!=="object"}))return "["+v.map(hl).join(", ")+"]";
+    return "[\n"+v.map(function(x){return p+hl(x,p)}).join(",\n")+"\n"+ind+"]";}
+  if(v&&typeof v==="object"){
+    return "{\n"+Object.keys(v).map(function(k){return p+'<span class="k">"'+k+'"</span>: '+hl(v[k],p)}).join(",\n")+"\n"+ind+"}";}
+  if(typeof v==="string")return '<span class="s">"'+v.replace(/&/g,"&amp;")+'"</span>';
+  return '<span class="n">'+v+"</span>";
+}
+var tabs=document.getElementById("tabs"),out=document.getElementById("out"),req=document.getElementById("req");
+function show(path){
+  [].forEach.call(tabs.children,function(b){b.setAttribute("aria-selected",b.dataset.p===path)});
+  req.innerHTML="<b>GET</b> /api/faizan"+path+" &nbsp;&middot;&nbsp; 200 OK";
+  out.innerHTML=hl(E[path]);
+}
+Object.keys(E).forEach(function(p,i){
+  var b=document.createElement("button");b.textContent=p;b.dataset.p=p;b.setAttribute("role","tab");
+  b.addEventListener("click",function(){show(p)});tabs.appendChild(b);
+});
+show("/profile");
+</script>
+</body>
+</html>
